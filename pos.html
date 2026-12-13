@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no" />
+  <title>Midori POS</title>
+  <meta name="theme-color" content="#2b4a28" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Midori POS" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <link rel="stylesheet" href="assets/pos.css" />
+</head>
+<body class="pos">
+  <header class="pos-top">
+    <a href="./" class="logo"><img src="icons/icon.svg" alt="" /><span>POS</span></a>
+    <nav class="tabs" id="tabs">
+      <button data-tab="sell" class="active">Sell</button>
+      <button data-tab="online">Online <span class="badge" id="online-badge"></span></button>
+      <button data-tab="orders">Orders</button>
+      <button data-tab="report">Report</button>
+    </nav>
+  </header>
+
+  <!-- ============ SELL ============ -->
+  <main id="tab-sell" class="tab active">
+    <div class="sell">
+      <div class="products">
+        <div class="channel" id="channel">
+          <button data-ch="walkin" class="active">🏪 Walk-in</button>
+          <button data-ch="grab">🛵 Grab</button>
+          <button data-ch="foodpanda">🐼 foodpanda</button>
+        </div>
+        <div class="chips" id="pos-cats"></div>
+        <div class="pgrid" id="pgrid"></div>
+      </div>
+
+      <aside class="ticket" id="ticket">
+        <div class="ticket-head" id="ticket-toggle">
+          <strong>Current order</strong>
+          <span id="ticket-sum">0 items · ₱0</span>
+        </div>
+        <div class="ticket-lines" id="lines"></div>
+        <div class="ticket-foot">
+          <div class="row2"><span>Subtotal</span><span id="t-sub"></span></div>
+          <div class="row2">
+            <span>Discount
+              <select id="disc">
+                <option value="0">None</option>
+                <option value="10">10%</option>
+                <option value="20">20% (Senior/PWD)</option>
+              </select>
+            </span>
+            <span id="t-disc"></span>
+          </div>
+          <div class="row2 big"><span>Total</span><span id="t-total"></span></div>
+          <input id="ref" placeholder="Note / Grab or foodpanda order #" />
+          <div class="pay" id="pay">
+            <button data-pay="cash" class="active">💵 Cash</button>
+            <button data-pay="gcash">📱 GCash</button>
+            <button data-pay="card">💳 Card</button>
+          </div>
+          <div id="cash-box" class="cash-box">
+            <input id="tendered" type="number" inputmode="decimal" placeholder="Cash received" />
+            <div class="quick" id="quick"></div>
+            <div class="row2"><span>Change</span><strong id="change">—</strong></div>
+          </div>
+          <div class="actions">
+            <button class="btn outline" id="clear">Clear</button>
+            <button class="btn" id="charge">Charge</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ============ ONLINE (from website) ============ -->
+  <main id="tab-online" class="tab">
+    <div class="wrap pad">
+      <h2>Online pickup orders</h2>
+      <p class="sub">Orders placed on the website (this device only in the demo).</p>
+      <div id="online-list"></div>
+    </div>
+  </main>
+
+  <!-- ============ ORDERS ============ -->
+  <main id="tab-orders" class="tab">
+    <div class="wrap pad">
+      <h2>Today's orders</h2>
+      <div id="order-list"></div>
+    </div>
+  </main>
+
+  <!-- ============ REPORT ============ -->
+  <main id="tab-report" class="tab">
+    <div class="wrap pad">
+      <h2>Sales report</h2>
+      <p class="sub" id="report-date"></p>
+      <div class="kpis" id="kpis"></div>
+      <h3>By channel</h3>
+      <div id="by-channel"></div>
+      <h3>Top items</h3>
+      <div id="top-items"></div>
+      <h3>Settings</h3>
+      <div class="card settings">
+        <label>Grab commission % <input type="number" id="c-grab" /></label>
+        <label>foodpanda commission % <input type="number" id="c-panda" /></label>
+        <small>Used to estimate what you actually receive from delivery apps.</small>
+      </div>
+      <div class="actions" style="margin-top:16px">
+        <button class="btn outline" id="export">⬇ Export CSV</button>
+        <button class="btn outline" id="reset" style="color:#b00;border-color:#b00">Reset all data</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- Receipt -->
+  <dialog id="receipt-dlg">
+    <div class="dlg-head"><strong>Receipt</strong><button class="x" data-close>×</button></div>
+    <div class="dlg-body"><pre id="receipt" class="receipt"></pre></div>
+    <div class="dlg-foot"><button class="btn" onclick="window.print()">🖨 Print</button></div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/menu.js"></script>
+  <script src="assets/pos.js"></script>
+</body>
+</html>

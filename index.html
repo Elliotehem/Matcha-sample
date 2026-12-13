@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Midori Matcha Co. — Matcha Café & Delivery</title>
+  <meta name="description" content="Stone-ground ceremonial matcha. Visit our shop or order on GrabFood and foodpanda." />
+  <meta name="theme-color" content="#3f6b3a" />
+  <!-- PWA: these lines let phones "install" the site like an app -->
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap">
+      <a class="logo" href="./"><img src="icons/icon.svg" alt="" /> Midori Matcha</a>
+      <nav class="nav">
+        <a href="#menu">Menu</a>
+        <a href="#delivery">Delivery</a>
+        <a href="#visit" class="hide-sm">Visit</a>
+        <a href="pos.html" title="Staff point-of-sale">POS</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <h1 id="brand-name">Midori Matcha Co.</h1>
+          <p id="brand-tagline"></p>
+          <div class="cta">
+            <a class="btn" href="#menu">See the menu</a>
+            <a class="btn outline" href="#delivery">Order delivery</a>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">🍵</div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="wrap">
+        <h2>Menu</h2>
+        <p class="sub">Add items for <strong>in-store pickup</strong>, or order delivery through our partners below.</p>
+        <div class="chips" id="cats"></div>
+        <div class="grid" id="menu-grid"></div>
+      </div>
+    </section>
+
+    <section id="delivery">
+      <div class="wrap">
+        <div class="delivery">
+          <h2>Get it delivered</h2>
+          <p class="sub">We're on both major delivery apps. Same menu, same matcha.</p>
+          <div class="cta">
+            <a class="btn grab" id="grab-link" target="_blank" rel="noopener">🛵 Order on GrabFood</a>
+            <a class="btn panda" id="panda-link" target="_blank" rel="noopener">🐼 Order on foodpanda</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit">
+      <div class="wrap">
+        <h2>Visit the shop</h2>
+        <p class="sub">Come for a whisked-to-order bowl.</p>
+        <div class="info">
+          <div class="card"><div class="emoji">📍</div><h3>Address</h3><p id="addr"></p></div>
+          <div class="card"><div class="emoji">🕗</div><h3>Hours</h3><p id="hours"></p></div>
+          <div class="card"><div class="emoji">📞</div><h3>Contact</h3><p id="phone"></p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Midori Matcha Co. · Sample/practice site ·
+    <a href="pos.html">Staff POS</a>
+  </footer>
+
+  <!-- Floating cart bar for pickup orders -->
+  <div class="cartbar" id="cartbar">
+    <span id="cartbar-text">0 items</span>
+    <button class="btn small" id="open-cart">View order</button>
+  </div>
+
+  <dialog id="cart-dlg">
+    <div class="dlg-head"><strong>Your pickup order</strong><button class="x" data-close>×</button></div>
+    <div class="dlg-body" id="cart-lines"></div>
+    <div class="dlg-foot">
+      <div class="line" style="border:0"><strong>Total</strong><strong id="cart-total"></strong></div>
+      <input id="cust-name" placeholder="Your name (for pickup)" autocomplete="name" />
+      <button class="btn block" id="place-order">Place pickup order</button>
+      <small style="color:var(--muted)">Demo: orders are saved on this device and appear in the POS "Online" queue on this same device.</small>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="assets/menu.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+</html>

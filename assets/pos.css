@@ -1,0 +1,92 @@
+/* POS layout: phone = products full screen + slide-up ticket; tablet/desktop = side by side */
+body.pos { background: #eef0ea; height: 100dvh; display: flex; flex-direction: column; overflow: hidden; }
+.pos-top {
+  display: flex; align-items: center; gap: 12px; padding: 8px 12px; padding-top: max(8px, env(safe-area-inset-top));
+  background: var(--green-dark); color: #fff;
+}
+.pos-top .logo { color: #fff; }
+.tabs { display: flex; gap: 4px; overflow-x: auto; margin-left: auto; }
+.tabs button {
+  background: transparent; color: #cfe0c4; border: 0; padding: 8px 12px; border-radius: 10px; font: inherit; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.tabs button.active { background: rgba(255,255,255,.15); color: #fff; }
+.badge:not(:empty) { background: var(--panda); color: #fff; border-radius: 999px; padding: 0 7px; font-size: 12px; margin-left: 4px; }
+
+.tab { display: none; flex: 1; overflow: auto; }
+.tab.active { display: block; }
+.pad { padding-top: 20px; padding-bottom: 40px; }
+h3 { margin: 24px 0 10px; color: var(--green-dark); }
+
+.sell { display: grid; grid-template-columns: 1fr 380px; height: 100%; }
+.products { overflow: auto; padding: 12px; }
+.channel, .pay { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+.channel button, .pay button {
+  padding: 10px 6px; border-radius: 12px; border: 2px solid transparent; background: #fff; font: inherit; font-weight: 600; cursor: pointer;
+}
+.channel button.active { border-color: var(--green); background: #e6efdc; }
+.channel button[data-ch="grab"].active { border-color: var(--grab); background: #def5e8; }
+.channel button[data-ch="foodpanda"].active { border-color: var(--panda); background: #fbe1ec; }
+.pay button.active { border-color: var(--green); background: #e6efdc; }
+
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; }
+.pitem {
+  background: #fff; border: 0; border-radius: 14px; padding: 12px 8px; text-align: center; cursor: pointer; font: inherit;
+  box-shadow: var(--shadow); display: flex; flex-direction: column; align-items: center; gap: 4px; position: relative;
+}
+.pitem:active { transform: scale(.96); }
+.pitem .e { font-size: 34px; }
+.pitem .n { font-size: 13px; font-weight: 600; line-height: 1.2; }
+.pitem .p { font-size: 13px; color: var(--green); font-weight: 800; }
+.pitem .q { position: absolute; top: 6px; right: 6px; background: var(--green); color: #fff; border-radius: 999px; font-size: 12px; min-width: 22px; padding: 1px 6px; }
+
+.ticket { background: #fff; display: flex; flex-direction: column; border-left: 1px solid #ddd; min-height: 0; }
+.ticket-head { padding: 14px 16px; display: flex; justify-content: space-between; border-bottom: 1px solid #eee; }
+.ticket-lines { flex: 1; overflow: auto; padding: 0 16px; }
+.ticket-foot { padding: 12px 16px; padding-bottom: max(12px, env(safe-area-inset-bottom)); border-top: 1px solid #eee; display: grid; gap: 8px; }
+.row2 { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.row2.big { font-size: 20px; font-weight: 800; }
+.row2 select { width: auto; padding: 4px 6px; margin-left: 6px; }
+.cash-box { display: grid; gap: 6px; }
+.quick { display: flex; gap: 6px; flex-wrap: wrap; }
+.quick button { flex: 1; padding: 6px; border-radius: 8px; border: 1px solid #ddd; background: #f7f7f7; font: inherit; cursor: pointer; }
+.actions { display: grid; grid-template-columns: 1fr 2fr; gap: 8px; }
+
+/* Phone: ticket becomes a bottom sheet that expands on tap */
+@media (max-width: 760px) {
+  .sell { grid-template-columns: 1fr; }
+  .products { padding-bottom: 90px; }
+  .ticket {
+    position: fixed; left: 0; right: 0; bottom: 0; max-height: 88dvh; border-radius: 20px 20px 0 0;
+    box-shadow: 0 -8px 30px rgba(0,0,0,.2); transform: translateY(calc(100% - 56px - env(safe-area-inset-bottom))); transition: transform .25s;
+  }
+  .ticket.open { transform: translateY(0); }
+  .ticket-head { cursor: pointer; background: var(--ink); color: #fff; border-radius: 20px 20px 0 0; padding-bottom: max(14px, env(safe-area-inset-bottom)); }
+  .ticket.open .ticket-head { padding-bottom: 14px; }
+}
+
+.order { background: #fff; border-radius: 14px; padding: 14px; margin-bottom: 10px; box-shadow: var(--shadow); }
+.order .top { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
+.order small { color: var(--muted); }
+.tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: #e6efdc; color: var(--green-dark); font-weight: 700; }
+.tag.grab { background: #def5e8; color: #007a37; }
+.tag.foodpanda { background: #fbe1ec; color: var(--panda); }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+.kpi { background: #fff; border-radius: 14px; padding: 14px; box-shadow: var(--shadow); }
+.kpi .v { font-size: 22px; font-weight: 800; color: var(--green-dark); }
+.kpi .l { font-size: 13px; color: var(--muted); }
+.bar { height: 8px; background: #e6efdc; border-radius: 999px; overflow: hidden; margin-top: 4px; }
+.bar > i { display: block; height: 100%; background: var(--green); }
+.settings { display: grid; gap: 10px; }
+.settings label { display: grid; gap: 4px; font-size: 14px; }
+.receipt { font-family: ui-monospace, Menlo, monospace; font-size: 13px; white-space: pre-wrap; margin: 0; }
+.empty { color: var(--muted); text-align: center; padding: 30px; }
+
+@media print {
+  body * { visibility: hidden; }
+  #receipt, #receipt * { visibility: visible; }
+  #receipt { position: absolute; top: 0; left: 0; width: 58mm; }
+}
+@media (max-width: 420px) {
+  .pos-top .logo span { display: none; }
+  .tabs button { padding: 8px 9px; font-size: 14px; }
+}
